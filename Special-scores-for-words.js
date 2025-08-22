@@ -55,3 +55,26 @@ max_ssw = 1412
 
 
 // Solution
+
+const score = word => [ ...word ].reduce((a, b) => a + b.charCodeAt(0), 0);
+const findWord = (() => {
+  
+  let cache = [];
+  
+  for (let word of wordList) {
+    cache[word.length] = cache[word.length] || [];
+    cache[word.length].push([ score(word), word ]);
+  }
+  
+  return (num_let, max_ssw) => {
+    
+    let match = cache[num_let]
+      .filter(p => p[0] <= max_ssw)
+      .sort((a, b) => (a[0] - b[0]) || a[1].localeCompare(b[1]))
+      .pop();
+    
+    return match ? match[1] : null;
+    
+  }
+  
+})();
