@@ -80,3 +80,26 @@ const findWord = (() => {
 })();
 
 // or
+
+let wordMap = getWordMap()
+
+function findWord(numLet, maxSsw) {
+    for (let [k, v] of wordMap) {
+        if (k > maxSsw) { continue }
+        for (let s of v) {
+            if (s.length == numLet) { return s }
+        }
+    }
+    return null
+}
+
+function getWordMap() {
+    let map = new Map()
+    for (let s of wordList) {
+        let ssw = 0
+        for (let c of s) { ssw += c.codePointAt(0) }
+        if (map.has(ssw)) { map.get(ssw).unshift(s) } 
+        else              { map.set(ssw, [s]) }
+    }
+    return new Map(Array.from(map).sort((a, b) => b[0] - a[0]))
+}
