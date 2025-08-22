@@ -52,3 +52,6 @@ max_ssw = 1412
 # Should return "support"
 # "support" is the word of 7 letters with highest ssw (797)
 */
+
+
+// Solution
