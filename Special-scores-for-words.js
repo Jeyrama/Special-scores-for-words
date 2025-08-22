@@ -78,3 +78,5 @@ const findWord = (() => {
   }
   
 })();
+
+// or
